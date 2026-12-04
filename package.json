@@ -45,7 +45,8 @@
     "gen:golden": "node scripts/gen-golden.mjs",
     "test": "npm run build && rstest run",
     "test:worker": "npm run build && rstest run --include test/babel-worker.harness.mjs",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "build:wasm": "wasm-pack build ../../crates/oxc-transpiler-wasm --target web --release --out-dir ../../packages/transpiler/wasm --out-name oxc_transpiler && node scripts/sync-worker-wasm.mjs"
   },
   "dependencies": {
     "@immediately-run/mdx-plugins": "^0.8.0",
